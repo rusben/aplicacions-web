@@ -685,13 +685,15 @@ ritahardware,Rita,Hardware,ritahardware@exemple.internal,Abc123!x</pre>
     </li>
     <li>
       <p><strong>Còpia del lloc</strong> des del terminal, amb Moodle en manteniment:</p>
-<pre>sudo -u www-data php /var/www/moodle.internal/admin/cli/\
+<pre>mkdir -p ~/copies &amp;&amp; cd ~/copies
+sudo -u www-data php /var/www/moodle.internal/admin/cli/\
 maintenance.php --enable
 sudo mysqldump --single-transaction moodle &gt; moodle-$(date +%F).sql
 sudo tar -czf moodle-$(date +%F).tar.gz \
   /var/www/moodle.internal /var/moodledata
 sudo -u www-data php /var/www/moodle.internal/admin/cli/\
 maintenance.php --disable</pre>
+      <p>Fes la còpia a <code>~/copies</code>, no a <code>/var/www/moodle.internal</code>. Amb <code>sudo mysqldump … &gt; fitxer</code>, el <code>&gt;</code> l'obre el teu usuari, no <code>root</code>, i el teu usuari no pot escriure al directori web. A més, una còpia de la base de dades dins del directori web es podria descarregar des del navegador.</p>
     </li>
   </ol>
 </div>
