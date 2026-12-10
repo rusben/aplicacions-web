@@ -223,7 +223,9 @@ scp usuari@192.168.120.45:'~/copies/*' ~/copies/</pre>
 sudo tar -xzf nc-DATA.tar.gz -C /var/www nuvol.internal
 sudo tar -xzf nc-DATA.tar.gz -C /var ncdata
 sudo mysql ncdb &lt; ncdb-DATA.sql
-sudo chown -R www-data:www-data /var/www/nuvol.internal /var/ncdata</pre>
+sudo chown -R www-data:www-data /var/www/nuvol.internal /var/ncdata
+sudo -u www-data php /var/www/nuvol.internal/occ maintenance:mode --off</pre>
+      <p>La còpia es va fer amb Nextcloud en manteniment, i per això cal desactivar-lo al final.</p>
     </li>
   </ol>
 </div>
