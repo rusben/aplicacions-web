@@ -731,7 +731,9 @@ sudo -u www-data php /var/www/nuvol.internal/occ maintenance:mode --off</pre>
     </li>
     <li>
       <p><strong>Per restaurar</strong>, desfés els dos fitxers i torna els permisos:</p>
-<pre>sudo tar -xzf nc-DATA.tar.gz -C /
+<pre>cd ~/copies
+sudo tar -xzf nc-DATA.tar.gz -C /var/www nuvol.internal
+sudo tar -xzf nc-DATA.tar.gz -C /var ncdata
 sudo mysql ncdb &lt; ncdb-DATA.sql
 sudo chown -R www-data:www-data /var/www/nuvol.internal /var/ncdata</pre>
     </li>
