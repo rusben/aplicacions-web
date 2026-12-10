@@ -560,6 +560,28 @@
   <h2>Instal·lar WordPress</h2>
   <ol class="cq-steps">
     <li>
+      <p><strong>Crea la base de dades i l'usuari</strong> de WordPress, com a <a class="cq-ref" href="g1-2-pila-lamp.html">G1.2</a>:</p>
+<pre>sudo mysql</pre>
+<pre>CREATE DATABASE wpdb
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+CREATE USER 'wpuser'@'localhost' IDENTIFIED BY 'Canvia-la-2026';
+GRANT ALL PRIVILEGES ON wpdb.* TO 'wpuser'@'localhost';
+FLUSH PRIVILEGES;
+EXIT;</pre>
+      <p><strong>Resum del que has creat.</strong> Anota-ho: més endavant, l'instal·lador web de WordPress et demanarà aquestes mateixes dades.</p>
+      <div class="cq-tablewrap">
+        <table class="cq-table">
+          <thead><tr><th>Camp de l'instal·lador</th><th>Valor</th></tr></thead>
+          <tbody>
+            <tr><td>Nom de la base de dades</td><td><code>wpdb</code></td></tr>
+            <tr><td>Nom d'usuari</td><td><code>wpuser</code></td></tr>
+            <tr><td>Contrasenya</td><td><code>Canvia-la-2026</code></td></tr>
+            <tr><td>Servidor de la base de dades</td><td><code>localhost</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </li>
+    <li>
       <p><strong>Descarrega i descomprimeix</strong> l'última versió al <code>DocumentRoot</code>:</p>
 <pre>cd /tmp
 wget https://wordpress.org/latest.zip
@@ -579,7 +601,7 @@ sudo rm -f /var/www/wordpress.internal/index.html</pre>
       <tbody>
         <tr><td>Nom de la base de dades</td><td><code>wpdb</code></td></tr>
         <tr><td>Nom d'usuari</td><td><code>wpuser</code></td></tr>
-        <tr><td>Contrasenya</td><td>La que vas posar a MySQL</td></tr>
+        <tr><td>Contrasenya</td><td><code>Canvia-la-2026</code></td></tr>
         <tr><td>Servidor</td><td><code>localhost</code></td></tr>
         <tr><td>Prefix de les taules</td><td><code>wp_</code>, o un altre si comparteixes base</td></tr>
       </tbody>
