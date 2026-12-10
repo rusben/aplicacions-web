@@ -402,13 +402,17 @@ sudo -u www-data wp core update</pre>
     </li>
     <li>
       <p><strong>Fes una còpia completa</strong>: base de dades i fitxers.</p>
-<pre>sudo mysqldump --single-transaction wpdb &gt; wpdb-$(date +%F).sql
+<pre>mkdir -p ~/copies &amp;&amp; cd ~/copies
+sudo mysqldump --single-transaction wpdb &gt; wpdb-$(date +%F).sql
 sudo tar -czf wp-fitxers-$(date +%F).tar.gz \
   -C /var/www wordpress.internal</pre>
+      <p>Fes la còpia a <code>~/copies</code>, no a <code>/var/www/wordpress.internal</code>. Amb <code>sudo mysqldump … &gt; fitxer</code>, el <code>&gt;</code> l'obre el teu usuari, no <code>root</code>, i el teu usuari no pot escriure al directori web. A més, una còpia de la base de dades dins del directori web es podria descarregar des del navegador.</p>
     </li>
     <li>
-      <p><strong>Treu la còpia del servidor</strong>, per exemple cap a un altre escriptori:</p>
-<pre>scp wpdb-*.sql wp-fitxers-*.tar.gz usuari@192.168.120.46:~/copies/</pre>
+      <p><strong>Treu la còpia del servidor.</strong> Des d'un altre escriptori de la mateixa xarxa, porta-la cap allà:</p>
+<pre>mkdir -p ~/copies
+scp usuari@192.168.120.45:'~/copies/*' ~/copies/</pre>
+      <p><code>usuari</code> és el teu usuari del servidor, i <code>192.168.120.45</code>, la IP del servidor que vas mirar amb <code>ip -brief a</code> a <a class="cq-ref" href="g1-1-entorn-de-laboratori.html">G1.1</a>.</p>
     </li>
   </ol>
 </div>
@@ -419,7 +423,8 @@ sudo tar -czf wp-fitxers-$(date +%F).tar.gz \
   <ol class="cq-steps">
     <li>
       <p><strong>Recupera els fitxers</strong> de la còpia. Si la carpeta del lloc encara existeix, mou-la abans:</p>
-<pre>sudo mv /var/www/wordpress.internal /var/www/wordpress.vell
+<pre>cd ~/copies
+sudo mv /var/www/wordpress.internal /var/www/wordpress.vell
 sudo tar -xzf wp-fitxers-DATA.tar.gz -C /var/www
 sudo chown -R www-data:www-data /var/www/wordpress.internal</pre>
     </li>
