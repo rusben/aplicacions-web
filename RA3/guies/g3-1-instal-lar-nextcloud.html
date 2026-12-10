@@ -717,12 +717,13 @@ sudo -u www-data php occ config:system:set \
   <ol class="cq-steps">
     <li>
       <p><strong>Posa el servei en manteniment</strong> i fes la còpia de les dues meitats:</p>
-<pre>cd /var/www/nuvol.internal
-sudo -u www-data php occ maintenance:mode --on
+<pre>mkdir -p ~/copies &amp;&amp; cd ~/copies
+sudo -u www-data php /var/www/nuvol.internal/occ maintenance:mode --on
 sudo mysqldump --single-transaction ncdb &gt; ncdb-$(date +%F).sql
 sudo tar -czf nc-$(date +%F).tar.gz \
   -C /var/www nuvol.internal -C /var ncdata
-sudo -u www-data php occ maintenance:mode --off</pre>
+sudo -u www-data php /var/www/nuvol.internal/occ maintenance:mode --off</pre>
+      <p>Fes la còpia a <code>~/copies</code>, no a <code>/var/www/nuvol.internal</code>. Amb <code>sudo mysqldump … &gt; fitxer</code>, el <code>&gt;</code> l'obre el teu usuari, no <code>root</code>, i el teu usuari no pot escriure al directori web. A més, una còpia de la base de dades dins del directori web es podria descarregar des del navegador.</p>
     </li>
     <li>
       <p><strong>Treu la còpia del servidor</strong> cap a un altre escriptori:</p>
