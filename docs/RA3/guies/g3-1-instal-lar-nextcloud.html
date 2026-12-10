@@ -161,6 +161,11 @@ echo '127.0.0.1 nuvol.internal' | sudo tee -a /etc/hosts</pre>
       <p><strong>Tria «Cron» com a mètode</strong> a <strong>Configuració → Paràmetres bàsics</strong>. Si hi diu que fa massa estona que no s'executa, revisa la línia anterior.</p>
     </li>
     <li>
+      <p><strong>Mira la IP del servidor:</strong></p>
+<pre>hostname -I</pre>
+      <p>La primera adreça és la IP del servidor. Fes-la servir allà on la guia diu <code>192.168.120.45</code>.</p>
+    </li>
+    <li>
       <p><strong>Autoritza el nom o la IP</strong> amb què s'hi entrarà des d'una altra màquina. Des de la carpeta del lloc:</p>
 <pre>cd /var/www/nuvol.internal
 sudo -u www-data php occ config:system:get trusted_domains
@@ -207,8 +212,10 @@ sudo -u www-data php /var/www/nuvol.internal/occ maintenance:mode --off</pre>
       <p>Fes la còpia a <code>~/copies</code>, no a <code>/var/www/nuvol.internal</code>. Amb <code>sudo mysqldump … &gt; fitxer</code>, el <code>&gt;</code> l'obre el teu usuari, no <code>root</code>, i el teu usuari no pot escriure al directori web. A més, una còpia de la base de dades dins del directori web es podria descarregar des del navegador.</p>
     </li>
     <li>
-      <p><strong>Treu la còpia del servidor</strong> cap a un altre escriptori:</p>
-<pre>scp ncdb-*.sql nc-*.tar.gz usuari@192.168.120.46:~/copies/</pre>
+      <p><strong>Treu la còpia del servidor.</strong> Des d'un altre escriptori de la mateixa xarxa, porta-la cap allà:</p>
+<pre>mkdir -p ~/copies
+scp usuari@192.168.120.45:'~/copies/*' ~/copies/</pre>
+      <p><code>usuari</code> és el teu usuari del servidor, i <code>192.168.120.45</code>, la IP que has mirat amb <code>hostname -I</code>.</p>
     </li>
     <li>
       <p><strong>Per restaurar</strong>, desfés els dos fitxers i torna els permisos:</p>
