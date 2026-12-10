@@ -695,6 +695,18 @@ sudo -u www-data php /var/www/moodle.internal/admin/cli/\
 maintenance.php --disable</pre>
       <p>Fes la còpia a <code>~/copies</code>, no a <code>/var/www/moodle.internal</code>. Amb <code>sudo mysqldump … &gt; fitxer</code>, el <code>&gt;</code> l'obre el teu usuari, no <code>root</code>, i el teu usuari no pot escriure al directori web. A més, una còpia de la base de dades dins del directori web es podria descarregar des del navegador.</p>
     </li>
+    <li>
+      <p><strong>Restaurar el lloc</strong> des del terminal. Si les carpetes encara existeixen, mou-les abans:</p>
+<pre>cd ~/copies
+sudo mv /var/www/moodle.internal /var/www/moodle.vell
+sudo mv /var/moodledata /var/moodledata.vell
+sudo tar -xzf moodle-DATA.tar.gz -C /
+sudo mysql moodle &lt; moodle-DATA.sql
+sudo chown -R www-data:www-data /var/www/moodle.internal /var/moodledata
+sudo -u www-data php /var/www/moodle.internal/admin/cli/\
+maintenance.php --disable</pre>
+      <p>La còpia es va fer amb Moodle en manteniment, i per això cal desactivar-lo al final. Si tot funciona, esborra <code>/var/www/moodle.vell</code> i <code>/var/moodledata.vell</code>.</p>
+    </li>
   </ol>
 </div>
 
