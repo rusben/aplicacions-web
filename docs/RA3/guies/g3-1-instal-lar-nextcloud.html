@@ -173,6 +173,14 @@ sudo -u www-data php occ config:system:set \
   trusted_domains 1 --value=192.168.120.45</pre>
     </li>
     <li>
+      <p><strong>Fes que Apache porti la IP a Nextcloud.</strong> Si no, des d'una altra màquina la IP mostra la pàgina per defecte d'Apache o un altre lloc del servidor. Afegeix la IP com a àlies al host virtual, just sota <code>ServerName</code>:</p>
+<pre>sudo nano /etc/apache2/sites-available/nuvol.internal.conf</pre>
+<pre>    ServerName nuvol.internal
+    ServerAlias 192.168.120.45</pre>
+<pre>sudo apache2ctl configtest
+sudo systemctl reload apache2</pre>
+    </li>
+    <li>
       <p><strong>Prova-ho</strong> des d'un altre escriptori de la mateixa xarxa: <code>http://192.168.120.45</code> ha de demanar l'inici de sessió.</p>
     </li>
   </ol>
@@ -262,6 +270,11 @@ sudo -u www-data php /var/www/nuvol.internal/occ maintenance:mode --off</pre>
     <dd>
       <p><span class="lbl">Causa</span> S'hi entra per una adreça que no és a <code>trusted_domains</code>.</p>
       <p><span class="lbl">Solució</span> Afegeix-la amb <code>occ config:system:set</code>, com al pas anterior.</p>
+    </dd>
+    <dt>Per la IP surt la pàgina d'Apache o un altre lloc</dt>
+    <dd>
+      <p><span class="lbl">Causa</span> Cap host virtual té la IP com a nom, i Apache la porta al primer lloc actiu.</p>
+      <p><span class="lbl">Solució</span> Afegeix <code>ServerAlias</code> amb la IP a <code>nuvol.internal.conf</code> i recarrega Apache.</p>
     </dd>
     <dt>La visió general avisa que el cron no s'executa</dt>
     <dd>
